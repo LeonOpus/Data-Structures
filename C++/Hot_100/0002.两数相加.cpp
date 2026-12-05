@@ -17,27 +17,56 @@ class Solution
 public:
     ListNode *addTwoNumbers(ListNode *l1, ListNode *l2)
     {
-        ListNode dummy;
-        ListNode *tail = &dummy;
+        ListNode *dummy = new ListNode(0);
+        ListNode *cur = dummy;
+        int sum = 0;
         int carry = 0;
-        while (l1 != nullptr || l2 != nullptr || carry != 0)
+        int quotient = 0;
+        int remainder = 0;
+        while (l1 && l2)
         {
-            int sum = carry;
-            if (l1 != nullptr)
-            {
-                sum += l1->val;
-                l1 = l1->next;
-            }
-            if (l2 != nullptr)
-            {
-                sum += l2->val;
-                l2 = l2->next;
-            }
-            tail->next = new ListNode(sum % 10);
-            tail = tail->next;
-            carry = sum / 10;
+            sum = l1->val + l2->val + carry;
+            remainder = sum % 10;
+            quotient = sum / 10;
+            ListNode *node = new ListNode(remainder);
+            cur->next = node;
+            cur = cur->next;
+            l1 = l1->next;
+            l2 = l2->next;
+            carry = quotient;
         }
-        return dummy.next;
+        while (l1)
+        {
+            sum = l1->val + carry;
+            remainder = sum % 10;
+            quotient = sum / 10;
+            ListNode *node = new ListNode(remainder);
+            cur->next = node;
+            cur = cur->next;
+            l1 = l1->next;
+            carry = quotient;
+        }
+        while (l2)
+        {
+            sum = l2->val + carry;
+            remainder = sum % 10;
+            quotient = sum / 10;
+            ListNode *node = new ListNode(remainder);
+            cur->next = node;
+            cur = cur->next;
+            l2 = l2->next;
+            carry = quotient;
+        }
+        if (carry > 0)
+        {
+            ListNode *node = new ListNode(carry);
+            cur->next = node;
+            cur = cur->next;
+        }
+        ListNode *result = dummy->next;
+        delete dummy;
+        dummy = nullptr;
+        return result;
     }
 };
 

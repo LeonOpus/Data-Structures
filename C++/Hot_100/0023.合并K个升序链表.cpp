@@ -22,10 +22,29 @@ public:
         {
             return nullptr;
         }
+        ListNode *dummy = new ListNode(0);
+        ListNode *cur = dummy;
+        cur->next = lists[0];
+        for (int i = 1; i < lists.size(); i += 1)
+        {
+            cur->next = mergeTwoLists(cur->next, lists[i]);
+        }
+        ListNode *result = dummy->next;
+        delete dummy;
+        dummy = nullptr;
+        return result;
     }
 
     ListNode *mergeTwoLists(ListNode *list1, ListNode *list2)
     {
+        if (!list1 && !list2)
+        {
+            return nullptr;
+        }
+        if (!list1)
+            return list2;
+        if (!list2)
+            return list1;
         ListNode *dummny = new ListNode(0);
         ListNode *cur = dummny;
         while (list1 && list2)
@@ -35,7 +54,7 @@ public:
                 cur->next = list2;
                 list2 = list2->next;
             }
-            else
+            else if (list1->val <= list2->val)
             {
                 cur->next = list1;
                 list1 = list1->next;

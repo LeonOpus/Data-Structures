@@ -15,8 +15,7 @@ using namespace std;
 class Solution
 {
 private:
-    void search(const string &s, const vector<vector<bool>> &palindrome, int start,
-                vector<string> &path, vector<vector<string>> &result)
+    void search(const string &s, const vector<vector<bool>> &palindrome, int start,vector<string> &path, vector<vector<string>> &result)
     {
         int n = s.size();
         if (start == n)

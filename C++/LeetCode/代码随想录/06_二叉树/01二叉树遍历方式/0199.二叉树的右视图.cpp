@@ -14,12 +14,12 @@ public:
         queue.push(root);
         while (!queue.empty())
         {
-            int size = queue.size();
-            for (int i = 0; i < size; i++)
+            int n = queue.size();
+            for (int i = 0; i < n; i++)
             {
                 TreeNode *node = queue.front();
                 queue.pop();
-                if (i == size - 1) // 每一层的最后一个节点
+                if (i == n - 1) // 每一层的最后一个节点
                     result.push_back(node->val);
                 if (node->left)
                     queue.push(node->left);

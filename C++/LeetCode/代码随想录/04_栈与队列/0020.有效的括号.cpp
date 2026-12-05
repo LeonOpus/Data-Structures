@@ -11,12 +11,20 @@
 #include <iostream>
 using namespace std;
 
-
 class Solution
 {
 public:
     bool isValid(string s)
     {
+        if (s.empty())
+        {
+            return false;
+        }
+
+        if (s.size() % 2 != 0)
+        {
+            return false;
+        }
         stack<char> chStack;
         for (char &ch : s)
         {
@@ -30,13 +38,13 @@ public:
                     return false;
                 else if (!chStack.empty())
                 {
-                    char top = chStack.top();
+                    char ch = chStack.top();
                     chStack.pop();
-                    if (top != '{' && ch == '}')
+                    if (ch != '{' && ch == '}')
                         return false;
-                    else if (top != '(' && ch == ')')
+                    if (ch != '(' && ch == ')')
                         return false;
-                    else if (top != '[' && ch == ']')
+                    if (ch != '[' && ch == ']')
                         return false;
                 }
             }

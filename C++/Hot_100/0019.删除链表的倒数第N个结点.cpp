@@ -17,7 +17,7 @@ class Solution
 public:
     ListNode *removeNthFromEnd(ListNode *head, int n)
     {
-        if (!head)
+        if (!head || n <= 0)
         {
             return nullptr;
         }
@@ -31,15 +31,19 @@ public:
             fast = fast->next;
             n -= 1;
         }
-        while (fast)
+        if (n == 0)
         {
-            slow = slow->next;
-            fast = fast->next;
+            while (fast)
+            {
+                slow = slow->next;
+                fast = fast->next;
+            }
+            if (slow && slow->next)
+            {
+                ListNode *node = slow->next;
+                slow->next = node->next;
+            }
         }
-        ListNode *node = slow->next;
-        slow->next = node->next;
-        delete node;
-        node = nullptr;
         ListNode *result = dummy->next;
         delete dummy;
         dummy = nullptr;

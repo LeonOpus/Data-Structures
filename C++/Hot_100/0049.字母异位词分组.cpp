@@ -42,13 +42,9 @@ public:
 int main()
 {
     vector<string> strs = {"eat", "tea", "tan", "ate", "nat", "bat"};
-    vector<string> strs1 = {""};
-    vector<string> strs2 = {"a"};
     vector<vector<string>> result;
     Solution s;
     result = s.groupAnagrams(strs);
-    // result = s.groupAnagrams(strs1);
-    // result = s.groupAnagrams(strs2);
     for (const vector<string> &vec : result)
     {
         for (const string &str : vec)

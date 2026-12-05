@@ -25,29 +25,30 @@ public:
     int uniquePathsWithObstacles(vector<vector<int>> &obstacleGrid)
     {
         int n = obstacleGrid.size();
-        vector<vector<int>> dp(n, vector<int>(obstacleGrid[0].size()));
-        for (int i = 0; i < n; i++)
+        int m = obstacleGrid[0].size();
+        vector<vector<int>> dp(n, vector<int>(m));
+        for (int i = 0; i < n; i += 1)
         {
             if (obstacleGrid[i][0] == 1) // 一旦遇到obstacleGrid[i][0] == 1的情况就停止dp[i][0]的赋值1的初始化操作
                 break;
             dp[i][0] = 1;
         }
-        for (int i = 0; i < obstacleGrid[0].size(); i++)
+        for (int j = 0; j < m; j += 1)
         {
-            if (obstacleGrid[0][i] == 1) // 一旦遇到obstacleGrid[i][0] == 1的情况就停止dp[i][0]的赋值1的初始化操作
+            if (obstacleGrid[0][j] == 1) // 一旦遇到obstacleGrid[i][0] == 1的情况就停止dp[i][0]的赋值1的初始化操作
                 break;
-            dp[0][i] = 1;
+            dp[0][j] = 1;
         }
         for (int i = 1; i < n; i++)
         {
-            for (int j = 1; j < obstacleGrid[0].size(); j++)
+            for (int j = 1; j < m; j++)
             {
                 if (obstacleGrid[i][j] == 1)
                     continue;
                 dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
             }
         }
-        return dp[obstacleGrid.size() - 1][obstacleGrid[0].size() - 1];
+        return dp[n - 1][m - 1];
     }
 };
 
