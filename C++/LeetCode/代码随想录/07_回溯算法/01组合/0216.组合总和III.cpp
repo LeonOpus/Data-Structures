@@ -1,7 +1,3 @@
-#include <iostream>
-#include <vector>
-#include <numeric>
-using namespace std;
 /*
 找出所有相加之和为 n 的 k 个数的组合，且满足下列条件：
 只使用数字1到9
@@ -27,6 +23,10 @@ using namespace std;
 解释: 不存在有效的组合。
 在[1,9]范围内使用4个不同的数字，我们可以得到的最小和是1+2+3+4 = 10，因为10 > 1，没有有效的组合。
 */
+#include <iostream>
+#include <vector>
+#include <numeric>
+using namespace std;
 class Solution
 {
 public:

@@ -9,6 +9,8 @@
 示例 2：
 输入：nums = [3,2,4], target = 6
 输出：[1,2]
+
+题目链接：https://leetcode.cn/problems/two-sum/
 */
 #include <unordered_map>
 #include <vector>

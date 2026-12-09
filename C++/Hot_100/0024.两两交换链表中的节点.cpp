@@ -23,13 +23,13 @@ public:
         ListNode *dummy = new ListNode(0);
         dummy->next = head;
         ListNode *cur = dummy;
-        while (cur->next&&cur->next->next)
+        while (cur->next && cur->next->next)
         {
             ListNode *node_1 = cur->next;
             ListNode *node_3 = cur->next->next->next;
             cur->next = cur->next->next; // 0->2
-            cur->next->next = node_1;
-            node_1->next = node_3;
+            cur->next->next = node_1;    // 2->1
+            node_1->next = node_3;       // 1->3
             cur = cur->next;
         }
         return dummy->next;

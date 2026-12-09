@@ -9,6 +9,8 @@
 示例 2：
 输入：height = [4,2,0,3,2,5]
 输出：9
+
+题目链接：https://leetcode.cn/problems/trapping-rain-water/
 */
 #include <vector>
 #include <algorithm>

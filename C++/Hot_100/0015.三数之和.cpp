@@ -21,6 +21,8 @@ nums[0] + nums[3] + nums[4] = (-1) + 2 + (-1) = 0 。
 输入：nums = [0,0,0]
 输出：[[0,0,0]]
 解释：唯一可能的三元组和为 0 。
+
+题目链接：https://leetcode.cn/problems/3sum/
 */
 #include <vector>
 #include <algorithm>

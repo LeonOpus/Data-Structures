@@ -43,20 +43,17 @@ public:
     }
     bool isValid(int row, int col, int n, vector<string> &chessboard) // 检查同行，同列，45度角，135度角是否有皇后
     {
-        // 检查同列是否有皇后，即检查在当前列 col 的上方（之前的行）是否已经放置了皇后
-        for (int i = 0; i < row; i += 1)
+        for (int i = 0; i < row; i += 1) // 检查同列是否有皇后，即检查在当前列 col 的上方（之前的行）是否已经放置了皇后
         {
             if (chessboard[i][col] == 'Q')
                 return false;
         }
-        // 检查45度角是否有皇后
-        for (int i = row - 1, j = col - 1; i >= 0 && j >= 0; i -= 1, j -= 1)
+        for (int i = row - 1, j = col - 1; i >= 0 && j >= 0; i -= 1, j -= 1) // 检查45度角是否有皇后
         {
             if (chessboard[i][j] == 'Q')
                 return false;
         }
-        // 检查135度角是否有皇后
-        for (int i = row - 1, j = col + 1; i >= 0 && j < n; i -= 1, j += 1)
+        for (int i = row - 1, j = col + 1; i >= 0 && j < n; i -= 1, j += 1) // 检查135度角是否有皇后
         {
             if (chessboard[i][j] == 'Q')
                 return false;

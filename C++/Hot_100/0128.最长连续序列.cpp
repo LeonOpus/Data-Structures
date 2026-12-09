@@ -11,6 +11,8 @@
 示例 3：
 输入：nums = [1,0,1,2]
 输出：3
+
+题目链接：https://leetcode.cn/problems/longest-consecutive-sequence/
 */
 #include <iostream>
 #include <vector>

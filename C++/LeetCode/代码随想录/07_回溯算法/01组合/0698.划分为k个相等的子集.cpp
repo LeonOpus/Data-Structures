@@ -63,10 +63,9 @@ public:
         }
         for (int i = start; i < nums.size(); ++i)
         {
-            // 【改动 2】：已经凑齐 k 个子集了，直接一路退回，别再继续搜索和 pop_back 了
+            // 已经凑齐 k 个子集了，直接一路退回，别再继续搜索和 pop_back 了
             if (result.size() == k)
                 return;
-
             if (used[i] == true)
                 continue;
             if (currentSum + nums[i] > target)

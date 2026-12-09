@@ -36,7 +36,7 @@ public:
         }
         for (int i = start; i < nums.size(); i++)
         {
-            if (used[i] == true) //  树枝去重，used[i - 1] == true，说明同一树枝nums[i - 1]使用过used[i - 1] == true，说明同一树枝nums[i - 1]使用过
+            if (used[i] == true) // 树枝去重，used[i - 1] == true，说明同一树枝nums[i - 1]使用过used[i - 1] == true，说明同一树枝nums[i - 1]使用过
                 continue;
             if (i > 0 && nums[i] == nums[i - 1] && used[i - 1] == false) // 树层去重
                 continue;

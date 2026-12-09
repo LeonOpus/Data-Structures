@@ -1,6 +1,3 @@
-#include <iostream>
-#include <vector>
-using namespace std;
 /*
 给定两个整数 n 和 k，返回范围 [1, n] 中所有可能的 k 个数的组合。
 你可以按 任何顺序 返回答案。
@@ -19,6 +16,9 @@ using namespace std;
 输入：n = 1, k = 1
 输出：[[1]]
 */
+#include <iostream>
+#include <vector>
+using namespace std;
 class Solution
 {
 public:
