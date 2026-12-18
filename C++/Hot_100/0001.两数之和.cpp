@@ -29,9 +29,9 @@ public:
         {
             key = nums[i];
             value = i;
-            if (map.find(target - nums[i]) != map.end())
+            if (map.find(target - key) != map.end())
             {
-                result.push_back(map[target - nums[i]]);
+                result.push_back(map[target - key]);
                 result.push_back(i);
                 break;
             }

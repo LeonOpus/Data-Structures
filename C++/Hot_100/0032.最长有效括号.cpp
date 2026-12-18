@@ -18,26 +18,9 @@ class Solution
 public:
     int longestValidParentheses(string s)
     {
+        int result = 0;
         int n = s.size();
         vector<int> dp(n, 0);
-        int result = 0;
-        for (int i = 1; i < n; ++i)
-        {
-            if (s[i] != ')')
-            {
-                continue;
-            }
-            int opening = i - dp[i - 1] - 1;
-            if (opening >= 0 && s[opening] == '(')
-            {
-                dp[i] = dp[i - 1] + 2;
-                if (opening > 0)
-                {
-                    dp[i] += dp[opening - 1];
-                }
-                result = max(result, dp[i]);
-            }
-        }
         return result;
     }
 };

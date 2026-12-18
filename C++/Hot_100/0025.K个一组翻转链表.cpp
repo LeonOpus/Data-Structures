@@ -14,36 +14,42 @@ using namespace std;
 class Solution
 {
 public:
+public:
     ListNode *reverseKGroup(ListNode *head, int k)
     {
-        ListNode dummy(0, head);
-        ListNode *before = &dummy;
-        while (true)
+        if (!head)
         {
-            ListNode *end = before;
-            for (int i = 0; i < k && end != nullptr; ++i)
-            {
-                end = end->next;
-            }
-            if (end == nullptr)
-            {
-                break;
-            }
-            ListNode *nextGroup = end->next;
-            ListNode *current = before->next;
-            ListNode *previous = nextGroup;
-            while (current != nextGroup)
-            {
-                ListNode *next = current->next;
-                current->next = previous;
-                previous = current;
-                current = next;
-            }
-            ListNode *oldHead = before->next;
-            before->next = end;
-            before = oldHead;
+            return nullptr;
         }
-        return dummy.next;
+        ListNode *tail = head;
+        for (int i = 0; i < k; i += 1)
+        {
+            if (!tail) // 循环走k步：若中途遇到 nullptr（说明剩余节点不足 k个），直接返回 head，剩余节点保持原顺序。
+            {
+                return head;
+            }
+            tail = tail->next;
+        }
+        ListNode *newHead = reverseRangeListNode(head, tail); // newHead变成2开头 (newHead2指向1)
+        head->next = reverseKGroup(tail, k);                  // reverseKGroup(tail, k) 传入的参数 tail 是 3（下一组的起点），reverseKGroup(3, 2)，[3, 5) 做局部翻转，得到 4 -> 3，并返回它自己这一组的头节点 4 。所以就是原来的head此时1指向4,
+        return newHead;
+    }
+    ListNode *reverseRangeListNode(ListNode *head, ListNode *tail)
+    {
+        if (!head)
+        {
+            return nullptr;
+        }
+        ListNode *cur = head;
+        ListNode *pre = nullptr;
+        while (cur != tail)
+        {
+            ListNode *node = cur->next;
+            cur->next = pre;
+            pre = cur;
+            cur = node;
+        }
+        return pre;
     }
 };
 

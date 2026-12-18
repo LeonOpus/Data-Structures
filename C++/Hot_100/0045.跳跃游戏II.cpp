@@ -26,8 +26,8 @@ public:
         {
             next_cover = max(nums[i] + i, next_cover); // 收集下一步覆盖最远距离
             if (i == cur_cover)
-            {                                      // 走到当前覆盖边界,即遇到当前覆盖最远距离下标
-                result+=1;                         // 必须需要走下一步，所以result+=1
+            {                                     // 走到当前覆盖边界,即遇到当前覆盖最远距离下标
+                result += 1;                      // 必须需要走下一步，所以result+=1
                 cur_cover = next_cover;           // 更新当前覆盖最远距离下标（相当于加油了）
                 if (cur_cover >= nums.size() - 1) // 当前覆盖最远距到达集合终点，不用做++操作了，直接结束
                     break;
